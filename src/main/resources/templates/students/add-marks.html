@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Marks - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2>Add/Update Marks for <span th:text="${student.name}"></span></h2>
+
+        <form th:action="@{/students/{id}/marks/add(id=${student.id})}" th:object="${enrollmentForm}" method="post">
+
+            <div class="form-group">
+                <label for="subjectId">Subject</label>
+                <select id="subjectId" th:field="*{subjectId}">
+                    <option value="">-- Select Subject --</option>
+                    <option th:each="subject : ${subjects}" th:value="${subject.id}"
+                        th:text="${subject.code + ' - ' + subject.name}"></option>
+                </select>
+                <div class="error-message" th:if="${#fields.hasErrors('subjectId')}" th:errors="*{subjectId}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="marksObtained">Marks Obtained</label>
+                <input type="number" id="marksObtained" th:field="*{marksObtained}" min="0">
+                <div class="error-message" th:if="${#fields.hasErrors('marksObtained')}" th:errors="*{marksObtained}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="totalMarks">Total Marks</label>
+                <input type="number" id="totalMarks" th:field="*{totalMarks}" min="1">
+                <div class="error-message" th:if="${#fields.hasErrors('totalMarks')}" th:errors="*{totalMarks}"></div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Save Marks</button>
+                <a th:href="@{/students/{id}(id=${student.id})}" class="button"
+                    style="background-color: transparent; border: none;">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+
+</html>

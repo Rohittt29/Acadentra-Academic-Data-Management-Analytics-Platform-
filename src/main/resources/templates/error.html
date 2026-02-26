@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Error - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2 style="color: #b02a2a;">Oops! Something went wrong</h2>
+
+        <div
+            style="padding: 1rem; border: 1px solid #b02a2a; border-radius: 4px; background-color: #fdf2f2; color: #b02a2a;">
+            <p th:text="${errorMessage}">A problem occurred while processing your request.</p>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <a th:href="@{/}" class="button">Return to Dashboard</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

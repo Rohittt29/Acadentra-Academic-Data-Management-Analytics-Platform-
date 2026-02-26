@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Student - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2>Student Details</h2>
+
+        <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+
+        <table style="width: auto; max-width: 600px; margin-bottom: 2rem;">
+            <tr>
+                <th>ID</th>
+                <td th:text="${student.id}"></td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td th:text="${student.name}"></td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td th:text="${student.email}"></td>
+            </tr>
+            <tr>
+                <th>Enrollment Date</th>
+                <td th:text="${student.enrollmentDate}"></td>
+            </tr>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0;">Academic Records</h3>
+            <a th:href="@{/students/{id}/marks/add(id=${student.id})}" class="button">Add Marks</a>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 1rem 0;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Marks Obtained</th>
+                    <th>Total Marks</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="enrollment : ${student.enrollments}">
+                    <td th:text="${enrollment.subject.code}"></td>
+                    <td th:text="${enrollment.subject.name}"></td>
+                    <td th:text="${enrollment.marksObtained}"></td>
+                    <td th:text="${enrollment.totalMarks}"></td>
+                    <td th:text="${enrollment.grade}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(student.enrollments)}">
+                    <td colspan="5">No academic records found for this student.</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+</body>
+
+</html>

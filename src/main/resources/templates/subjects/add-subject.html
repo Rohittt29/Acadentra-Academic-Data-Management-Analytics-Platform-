@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Subject - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2>Add New Subject</h2>
+
+        <form th:action="@{/subjects/add}" th:object="${subject}" method="post">
+            <div class="form-group">
+                <label for="code">Subject Code</label>
+                <input type="text" id="code" th:field="*{code}">
+                <div class="error-message" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Subject Name</label>
+                <input type="text" id="name" th:field="*{name}">
+                <div class="error-message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Save Subject</button>
+                <a th:href="@{/subjects}" class="button" style="background-color: transparent; border: none;">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+
+</html>

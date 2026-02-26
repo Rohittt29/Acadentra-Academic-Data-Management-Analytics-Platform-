@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Subjects - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2>Subjects</h2>
+
+        <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+
+        <div style="margin-bottom: 1rem;">
+            <a th:href="@{/subjects/add}" class="button">Add New Subject</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="subject : ${subjects}">
+                    <td th:text="${subject.id}">1</td>
+                    <td th:text="${subject.code}">Code</td>
+                    <td th:text="${subject.name}">Name</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(subjects)}">
+                    <td colspan="3">No subjects found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+</body>
+
+</html>

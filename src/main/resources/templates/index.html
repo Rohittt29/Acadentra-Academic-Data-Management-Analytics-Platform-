@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Acadentra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main>
+        <h2>Dashboard</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p th:text="${summary.totalStudents}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Subjects</h3>
+                <p th:text="${summary.totalSubjects}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average Performance</h3>
+                <p th:text="${#numbers.formatDecimal(summary.averagePerformance, 1, 1) + '%'}">0%</p>
+            </div>
+            <div class="stat-card">
+                <h3>Top Student</h3>
+                <p th:text="${summary.topStudentName}">N/A</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
