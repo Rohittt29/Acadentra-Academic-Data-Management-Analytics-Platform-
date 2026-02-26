@@ -1,5 +1,10 @@
 # Acadentra - Academic Data Management Platform
 
+**📌 Note:** This project was upgraded to **Java 21 (LTS)** as part of a modernization effort. All tests pass and the application builds successfully on the new runtime.
+
+**🔗 GitHub Repository:** Add your repo URL here after pushing (e.g. `https://github.com/your-username/acadentra`).
+
+
 ## Tech Stack
 - **Backend:** Java 17, Spring Boot 3.2, Spring Data JPA, Hibernate, Maven
 - **Database:** MySQL
