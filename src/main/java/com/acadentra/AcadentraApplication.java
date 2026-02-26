@@ -12,6 +12,8 @@ import org.springframework.context.annotation.Bean;
 
 import java.time.LocalDate;
 
+import org.springframework.context.annotation.Profile;
+
 @SpringBootApplication
 public class AcadentraApplication {
 
@@ -20,6 +22,7 @@ public class AcadentraApplication {
 	}
 
 	@Bean
+	@Profile("!test")
 	public CommandLineRunner loadData(StudentRepository studentRepository,
 			SubjectRepository subjectRepository,
 			SubjectService subjectService) {
